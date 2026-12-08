@@ -20,7 +20,7 @@ SOURCES = [
     {
         "name": "Theakres",
         "title": "🇰🇵 Северная корея #1",
-        "url": "https://whitelist-free-zloy201107.apruxdomain.online/BS.txt",
+        "url": "",
         "reject_russian_flag": False,
         # добор непроверенными выключен: в JSON идут только стабильные конфиги
         "fill_unverified": False,
@@ -36,7 +36,7 @@ SOURCES = [
         # В файле лежат vless-конфиги (в т.ч. «белые списки» и xhttp), которые
         # с раннера GitHub не проходят проверку. Без добора JSON получался пустым
         # и пропускался, поэтому добираем непроверенными (при открытом TCP-порте).
-        "fill_unverified": True,
+        "fill_unverified": False,
         "limit": 5,                 # конфигов в JSON
         # allowed_countries нет: берём все страны
     },
@@ -57,7 +57,7 @@ SOURCES = [
     {
         "name": "goose",
         "title": "🇨🇳 Китай #2",
-        "url": "https://raw.githubusercontent.com/GooseDev72/netherite-parser/refs/heads/main/sub/default",
+        "url": "",
         "reject_russian_flag": False,
         # БЕЗ проверки стабильности: просто первые 5 конфигов из подписки
         # (по порядку, как они лежат в файле)
@@ -94,18 +94,36 @@ SOURCES = [
     {
         "name": "Martusran",
         "title": "🇬🇧 Остров Эпштейна #2",
-        "url": "https://raw.githubusercontent.com/Korol5028/sub-aggregator/main/output/xray.json",
+        "url": "freetg-sub-main.layero.app/subs/wl.txt",
         "reject_russian_flag": False,
-        "fill_unverified": True,
+        "fill_unverified": False,
         "limit": 7,                 # конфигов в JSON
         # allowed_countries нет: берём все страны
     },
     {
         "name": "Martusran",
         "title": "🇧🇳 The Backrooms #1",
-        "url": "https://raw.githubusercontent.com/korol5028/5dgg36ggoq7/refs/heads/main/Korol-vpn.txt",
+        "url": "raw.githubusercontent.com/4harbediayartem-cmd/CEZMEGA/refs/heads/main/%D0%A6%D0%B5%D0%B7%D0%B0%D1%80%D1%8C%20%D0%9B%D1%83%D1%87%D1%88%D0%B8%D0%B9%20%D",
         "reject_russian_flag": False,
-        "fill_unverified": True,
+        "fill_unverified": False,
+        "limit": 7,                 # конфигов в JSON
+        # allowed_countries нет: берём все страны
+    },
+    {
+        "name": "Martusran",
+        "title": "🇧🇳 The Backrooms #2",
+        "url": "sub.vlessfo.ru/vlessforu/working_configs.txt",
+        "reject_russian_flag": False,
+        "fill_unverified": False,
+        "limit": 7,                 # конфигов в JSON
+        # allowed_countries нет: берём все страны
+    },
+    {
+        "name": "Martusran",
+        "title": "🇷🇺 Мурино #1",
+        "url": "raw.githubusercontent.com/h84509253-netizen/vpnparser/main/all_base64.txt",
+        "reject_russian_flag": False,
+        "fill_unverified": False,
         "limit": 7,                 # конфигов в JSON
         # allowed_countries нет: берём все страны
     },
