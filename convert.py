@@ -237,29 +237,306 @@ def extract_regex_uris(text):
     )
 
 
+def _quote_uri_value(value):
+    return urllib.parse.quote(str(value), safe="")
+
+
+def xray_outbound_to_uri(outbound):
+    """Преобразует поддерживаемый VLESS/Hysteria2 outbound из Xray JSON в URI."""
+    if not isinstance(outbound, dict):
+        return None
+
+    protocol = str(outbound.get("protocol", "")).lower()
+    settings = outbound.get("settings") or {}
+    stream = outbound.get("streamSettings") or {}
+    network = str(stream.get("network") or "tcp").lower()
+    security = str(stream.get("security") or "none").lower()
+    params = {}
+
+    if protocol == "vless":
+        vnext = settings.get("vnext") or []
+        if not vnext or not isinstance(vnext[0], dict):
+            return None
+        server_data = vnext[0]
+        users = server_data.get("users") or []
+        if not users or not isinstance(users[0], dict):
+            return None
+        server = server_data.get("address")
+        port = server_data.get("port")
+        user_id = users[0].get("id")
+        if not server or not port or not user_id:
+            return None
+
+        params["encryption"] = users[0].get("encryption") or "none"
+        if users[0].get("flow"):
+            params["flow"] = users[0]["flow"]
+
+        if network in {"raw", ""}:
+            network = "tcp"
+        params["type"] = network
+
+        if network == "ws":
+            ws = stream.get("wsSettings") or {}
+            if ws.get("path"):
+                params["path"] = ws["path"]
+            headers = ws.get("headers") or {}
+            if headers.get("Host"):
+                params["host"] = headers["Host"]
+        elif network == "httpupgrade":
+            hu = stream.get("httpupgradeSettings") or {}
+            if hu.get("path"):
+                params["path"] = hu["path"]
+            if hu.get("host"):
+                params["host"] = hu["host"]
+        elif network == "grpc":
+            grpc = stream.get("grpcSettings") or {}
+            if grpc.get("serviceName"):
+                params["serviceName"] = grpc["serviceName"]
+            if grpc.get("multiMode"):
+                params["mode"] = "multi"
+        elif network == "xhttp":
+            xh = stream.get("xhttpSettings") or stream.get("splithttpSettings") or {}
+            if xh.get("path"):
+                params["path"] = xh["path"]
+            if xh.get("host"):
+                params["host"] = xh["host"]
+            if xh.get("mode"):
+                params["mode"] = xh["mode"]
+            if xh.get("extra") is not None:
+                params["extra"] = json.dumps(xh["extra"], separators=(",", ":"))
+        elif network == "tcp":
+            tcp = stream.get("tcpSettings") or {}
+            header = tcp.get("header") or {}
+            request = header.get("request") or {}
+            if header.get("type") == "http":
+                params["headerType"] = "http"
+                paths = request.get("path") or []
+                if paths:
+                    params["path"] = paths[0]
+                hosts = (request.get("headers") or {}).get("Host") or []
+                if hosts:
+                    params["host"] = ",".join(hosts)
+        else:
+            return None
+
+        if security == "tls":
+            tls = stream.get("tlsSettings") or {}
+            params["security"] = "tls"
+            if tls.get("serverName"):
+                params["sni"] = tls["serverName"]
+            if tls.get("allowInsecure"):
+                params["allowInsecure"] = "1"
+            if tls.get("fingerprint"):
+                params["fp"] = tls["fingerprint"]
+            if tls.get("alpn"):
+                params["alpn"] = ",".join(tls["alpn"])
+        elif security == "reality":
+            reality = stream.get("realitySettings") or {}
+            params["security"] = "reality"
+            if reality.get("serverName"):
+                params["sni"] = reality["serverName"]
+            if reality.get("publicKey"):
+                params["pbk"] = reality["publicKey"]
+            if reality.get("shortId"):
+                params["sid"] = reality["shortId"]
+            if reality.get("spiderX"):
+                params["spx"] = reality["spiderX"]
+            if reality.get("fingerprint"):
+                params["fp"] = reality["fingerprint"]
+        elif security not in {"none", ""}:
+            return None
+
+        fragment = outbound.get("tag") or "JSON config"
+        host_text = f"[{server}]" if ":" in str(server) and not str(server).startswith("[") else str(server)
+        return "vless://{}@{}:{}?{}#{}".format(
+            _quote_uri_value(user_id), host_text, int(port),
+            urllib.parse.urlencode(params, doseq=True),
+            _quote_uri_value(fragment),
+        )
+
+    if protocol in {"hysteria", "hysteria2"}:
+        hysteria = stream.get("hysteriaSettings") or {}
+        version = hysteria.get("version") or settings.get("version")
+        if version not in (2, "2", None) and protocol == "hysteria":
+            return None
+        server = settings.get("address") or settings.get("server")
+        port = settings.get("port") or settings.get("server_port")
+        auth = hysteria.get("auth") or settings.get("auth")
+        if not server or not port or not auth:
+            return None
+        tls = stream.get("tlsSettings") or {}
+        params["sni"] = tls.get("serverName") or server
+        if tls.get("allowInsecure"):
+            params["insecure"] = "1"
+        if tls.get("alpn"):
+            params["alpn"] = ",".join(tls["alpn"])
+        host_text = f"[{server}]" if ":" in str(server) and not str(server).startswith("[") else str(server)
+        return "hy2://{}@{}:{}?{}#{}".format(
+            _quote_uri_value(auth), host_text, int(port),
+            urllib.parse.urlencode(params, doseq=True),
+            _quote_uri_value(outbound.get("tag") or "JSON config"),
+        )
+
+    return None
+
+
+def singbox_outbound_to_uri(outbound):
+    """Преобразует распространённые VLESS/Hysteria2 outbounds из sing-box JSON."""
+    if not isinstance(outbound, dict):
+        return None
+    kind = str(outbound.get("type", "")).lower()
+    server = outbound.get("server")
+    port = outbound.get("server_port")
+    if not server or not port:
+        return None
+
+    params = {}
+    if kind == "vless":
+        user_id = outbound.get("uuid")
+        if not user_id:
+            return None
+        params["encryption"] = outbound.get("encryption") or "none"
+        if outbound.get("flow"):
+            params["flow"] = outbound["flow"]
+
+        transport = outbound.get("transport") or {}
+        network = str(transport.get("type") or "tcp").lower()
+        params["type"] = network
+        if network in {"ws", "httpupgrade"}:
+            if transport.get("path"):
+                params["path"] = transport["path"]
+            headers = transport.get("headers") or {}
+            if headers.get("Host"):
+                params["host"] = headers["Host"]
+        elif network == "grpc":
+            if transport.get("service_name"):
+                params["serviceName"] = transport["service_name"]
+        elif network == "xhttp":
+            if transport.get("path"):
+                params["path"] = transport["path"]
+            if transport.get("host"):
+                params["host"] = transport["host"]
+            if transport.get("mode"):
+                params["mode"] = transport["mode"]
+            if transport.get("extra") is not None:
+                params["extra"] = json.dumps(transport["extra"], separators=(",", ":"))
+        elif network != "tcp":
+            return None
+
+        tls = outbound.get("tls") or {}
+        if tls.get("enabled"):
+            reality = tls.get("reality") or {}
+            if reality.get("enabled"):
+                params["security"] = "reality"
+                if reality.get("public_key"):
+                    params["pbk"] = reality["public_key"]
+                if reality.get("short_id"):
+                    params["sid"] = reality["short_id"]
+            else:
+                params["security"] = "tls"
+            if tls.get("server_name"):
+                params["sni"] = tls["server_name"]
+            if tls.get("insecure"):
+                params["allowInsecure"] = "1"
+            utls = tls.get("utls") or {}
+            if utls.get("fingerprint"):
+                params["fp"] = utls["fingerprint"]
+            if tls.get("alpn"):
+                params["alpn"] = ",".join(tls["alpn"])
+        fragment = outbound.get("tag") or "sing-box JSON"
+        host_text = f"[{server}]" if ":" in str(server) and not str(server).startswith("[") else str(server)
+        return "vless://{}@{}:{}?{}#{}".format(
+            _quote_uri_value(user_id), host_text, int(port),
+            urllib.parse.urlencode(params, doseq=True), _quote_uri_value(fragment),
+        )
+
+    if kind == "hysteria2":
+        password = outbound.get("password")
+        if not password:
+            return None
+        tls = outbound.get("tls") or {}
+        params["sni"] = tls.get("server_name") or server
+        if tls.get("insecure"):
+            params["insecure"] = "1"
+        if tls.get("alpn"):
+            params["alpn"] = ",".join(tls["alpn"])
+        obfs = outbound.get("obfs") or {}
+        if obfs.get("type"):
+            params["obfs"] = obfs["type"]
+            if obfs.get("password"):
+                params["obfs-password"] = obfs["password"]
+        host_text = f"[{server}]" if ":" in str(server) and not str(server).startswith("[") else str(server)
+        return "hy2://{}@{}:{}?{}#{}".format(
+            _quote_uri_value(password), host_text, int(port),
+            urllib.parse.urlencode(params, doseq=True),
+            _quote_uri_value(outbound.get("tag") or "sing-box JSON"),
+        )
+    return None
+
+
+def extract_json_uris(text):
+    """Извлекает поддерживаемые outbounds из Xray/sing-box JSON (объект или массив профилей)."""
+    try:
+        data = json.loads(text)
+    except (TypeError, ValueError):
+        return []
+
+    found = []
+
+    def walk(node):
+        if isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, dict):
+            outbounds = node.get("outbounds")
+            if isinstance(outbounds, list):
+                for outbound in outbounds:
+                    uri = xray_outbound_to_uri(outbound)
+                    if not uri:
+                        uri = singbox_outbound_to_uri(outbound)
+                    if uri:
+                        found.append(uri)
+            # Некоторые провайдеры оборачивают JSON в поля config/profile/data.
+            for key in ("config", "profile", "data", "profiles"):
+                child = node.get(key)
+                if isinstance(child, (dict, list)):
+                    walk(child)
+
+    walk(data)
+    return dedupe_list(found)
+
+
 def extract_uris(body):
     text = html.unescape(body)
-    text = text.replace("\\/", "/").strip()
+    text = text.replace("\\\\/", "/").strip()
+
+    # Сначала пробуем разобрать полноценный Xray JSON, а не искать URI регуляркой.
+    found = extract_json_uris(text)
+    if found:
+        return found
 
     found = extract_line_uris(text)
-
     if not found:
         found = extract_regex_uris(text)
 
     if not found:
         decoded = decode_base64_text(text)
         if decoded:
-            decoded = html.unescape(decoded)
-            found = extract_line_uris(decoded) or extract_regex_uris(decoded)
+            decoded = html.unescape(decoded).replace("\\\\/", "/")
+            found = extract_json_uris(decoded)
+            if not found:
+                found = extract_line_uris(decoded) or extract_regex_uris(decoded)
 
     if not found:
         fragments = re.findall(r"[A-Za-z0-9_+/=-]{80,}", text)
         for fragment in fragments:
             decoded = decode_base64_text(fragment)
             if decoded:
-                found.extend(
-                    extract_line_uris(decoded) or extract_regex_uris(decoded)
-                )
+                decoded = html.unescape(decoded).replace("\\\\/", "/")
+                extracted = extract_json_uris(decoded)
+                if not extracted:
+                    extracted = extract_line_uris(decoded) or extract_regex_uris(decoded)
+                found.extend(extracted)
 
     return dedupe_list(found)
 
@@ -291,10 +568,22 @@ def fetch_source(source):
                     "utf-8-sig", errors="replace"
                 )
 
-            uris = extract_uris(body)
+            # Определяем JSON до общего извлечения: для JSON-подписок лимит
+            # источника не применяется — проверяем все найденные outbounds.
+            json_uris = extract_json_uris(body)
+            if not json_uris:
+                decoded_body = decode_base64_text(body)
+                if decoded_body:
+                    json_uris = extract_json_uris(decoded_body)
+
+            if json_uris:
+                source["_json_detected"] = True
+                uris = json_uris
+            else:
+                uris = extract_uris(body)
 
             if uris:
-                print(f"{source['name']}: extracted {len(uris)} links")
+                print(f"{source['name']}: extracted {len(uris)} configs (URI/Xray/sing-box JSON)")
                 return uris
 
             errors.append(f"{user_agent}: no supported links in response")
@@ -1272,15 +1561,15 @@ def take_first_n(source, candidates, n, allow_hysteria):
 
 
 def get_working(source):
-    # None = без ограничений
-    if UNLIMITED:
+    allow_hysteria = source.get("allow_hysteria", False)
+    candidates = fetch_source(source)
+
+    # В JSON-подписках обрабатываем все найденные конфиги, а не только
+    # обычный лимит источника. В итог попадут только прошедшие проверки.
+    if UNLIMITED or source.get("_json_detected"):
         limit = None
     else:
         limit = source.get("limit", PER_SOURCE_LIMIT)
-
-    allow_hysteria = source.get("allow_hysteria", False)
-
-    candidates = fetch_source(source)
 
     # источники без поддержки hysteria: выкидываем hy2 сразу,
     # чтобы они не занимали места в выборке
