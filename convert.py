@@ -16,25 +16,11 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-# Конфиги для источника Fixnet: вставлены прямо в скрипт (по одному на строку).
-# Чтобы обновить: замени строки между кавычками.
-FIXNET_CONFIGS = r"""
-vless://d67ead25-b5d4-002e-b2fc-839ea07adcec@135.106.143.116:443?flow=&encryption=none&type=xhttp&host=&path=/static&mode=packet-up&extra={"xmux":{"maxConnections":"2-3","cMaxReuseTimes":0,"hMaxRequestTimes":"700-1100","hMaxReusableSecs":"2700-4200","hKeepAlivePeriod":0}}&security=reality&fp=firefox&sni=upgradecraft.com&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=bc0e11171a0edd80#🇷🇺 Россия №50?serverDescription=WW91dHViZSDQsdC10Lcg0YDQtdC60LvQsNC80Ys=
-vless://d67ead25-b5d4-0024-b2fc-839ea07adcec@135.106.143.116:443?flow=&encryption=none&type=xhttp&host=&path=/static&mode=packet-up&extra={"xmux":{"maxConnections":"2-3","cMaxReuseTimes":0,"hMaxRequestTimes":"700-1100","hMaxReusableSecs":"2700-4200","hKeepAlivePeriod":0}}&security=reality&fp=firefox&sni=upgradecraft.com&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=bc0e11171a0edd80#🇸🇪 Швеция №50?serverDescription=VGVsZWdyYW0sIENoYXRHUFQsIEdlbWluaQ==
-vless://d67ead25-b5d4-0037-b2fc-839ea07adcec@135.106.143.116:443?flow=&encryption=none&type=xhttp&host=&path=/static&mode=packet-up&extra={"xmux":{"maxConnections":"2-3","cMaxReuseTimes":0,"hMaxRequestTimes":"700-1100","hMaxReusableSecs":"2700-4200","hKeepAlivePeriod":0}}&security=reality&fp=firefox&sni=upgradecraft.com&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=bc0e11171a0edd80#🇱🇻 Латвия №50?serverDescription=VGVsZWdyYW0sIENoYXRHUFQsIEdlbWluaQ==
-vless://d67ead25-b5d4-002e-b2fc-839ea07adcec@94.228.127.120:443?flow=&type=xhttp&host=&path=/assets&mode=packet-up&extra={"xmux":{"cMaxReuseTimes": 0,"hKeepAlivePeriod": 0,"hMaxRequestTimes": "600-900","hMaxReusableSecs": "1800-3000","maxConnections": 2}}&security=reality&fp=firefox&sni=telemarket24.ru&pbk=v9tF85wX9dQoGwOodiphRBkXz2Rt5FB4Yc2EKRpBcRA&sid=d748bf8189426958#🇷🇺 Россия №59?serverDescription=WW91dHViZSDQsdC10Lcg0YDQtdC60LvQsNC80Ys=
-vless://d67ead25-b5d4-003a-b2fc-839ea07adcec@94.228.127.120:443?flow=&type=xhttp&host=&path=/assets&mode=packet-up&extra={"xmux":{"cMaxReuseTimes": 0,"hKeepAlivePeriod": 0,"hMaxRequestTimes": "600-900","hMaxReusableSecs": "1800-3000","maxConnections": 2}}&security=reality&fp=firefox&sni=telemarket24.ru&pbk=v9tF85wX9dQoGwOodiphRBkXz2Rt5FB4Yc2EKRpBcRA&sid=d748bf8189426958#🇸🇪 Швеция №59?serverDescription=VGVsZWdyYW0sIENoYXRHUFQsIEdlbWluaQ==
-vless://d67ead25-b5d4-0037-b2fc-839ea07adcec@94.228.127.120:443?flow=&type=xhttp&host=&path=/assets&mode=packet-up&extra={"xmux":{"cMaxReuseTimes": 0,"hKeepAlivePeriod": 0,"hMaxRequestTimes": "600-900","hMaxReusableSecs": "1800-3000","maxConnections": 2}}&security=reality&fp=firefox&sni=telemarket24.ru&pbk=v9tF85wX9dQoGwOodiphRBkXz2Rt5FB4Yc2EKRpBcRA&sid=d748bf8189426958#🇱🇻 Латвия №59?serverDescription=VGVsZWdyYW0sIENoYXRHUFQsIEdlbWluaQ==
-vless://d67ead25-b5d4-002e-b2fc-839ea07adcec@136.234.9.66:443?flow=&type=xhttp&host=&path=/repository&mode=packet-up&extra={"xmux":{"cMaxReuseTimes": 0,"hKeepAlivePeriod": 0,"hMaxRequestTimes": "600-900","hMaxReusableSecs": "1800-3000","maxConnections": 2}}&security=reality&fp=firefox&sni=git.medrocket.ru&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=3b5b38669a1a51c0#🇷🇺 Россия №48?serverDescription=WW91dHViZSDQsdC10Lcg0YDQtdC60LvQsNC80Ys=
-vless://d67ead25-b5d4-002f-b2fc-839ea07adcec@136.234.9.66:443?flow=&type=xhttp&host=&path=/repository&mode=packet-up&extra={"xmux":{"cMaxReuseTimes": 0,"hKeepAlivePeriod": 0,"hMaxRequestTimes": "600-900","hMaxReusableSecs": "1800-3000","maxConnections": 2}}&security=reality&fp=firefox&sni=git.medrocket.ru&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=3b5b38669a1a51c0#🇸🇪 Швеция №48?serverDescription=VGVsZWdyYW0sIENoYXRHUFQsIEdlbWluaQ==
-vless://d67ead25-b5d4-0037-b2fc-839ea07adcec@136.234.9.66:443?flow=&type=xhttp&host=&path=/repository&mode=packet-up&extra={"xmux":{"cMaxReuseTimes": 0,"hKeepAlivePeriod": 0,"hMaxRequestTimes": "600-900","hMaxReusableSecs": "1800-3000","maxConnections": 2}}&security=reality&fp=firefox&sni=git.medrocket.ru&pbk=YHPoUNxsml4z6pYt-7djOb1lqnBjxCk4-2mk84pveyc&sid=3b5b38669a1a51c0#🇱🇻 Латвия №48?serverDescription=VGVsZWdyYW0sIENoYXRHUFQsIEdlbWluaQ==
-"""
-
 SOURCES = [
     {
         "name": "Theakres",
         "title": "🇰🇵 Северная корея #1",
-        "url": "https://github.com/theakres/VPN/raw/main/all",
+        "url": "https://whitelist-free-zloy201107.apruxdomain.online/BS.txt",
         "reject_russian_flag": False,
         # добор непроверенными выключен: в JSON идут только стабильные конфиги
         "fill_unverified": False,
@@ -44,7 +30,7 @@ SOURCES = [
     {
         "name": "Vsem",
         "title": "🇰🇵 Северная корея #2",
-        "url": "https://clck.ru/3VbV3Z#Vsem",
+        "url": "https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt",
         "reject_russian_flag": False,
         "allow_hysteria": True,
         # В файле лежат vless-конфиги (в т.ч. «белые списки» и xhttp), которые
@@ -57,7 +43,7 @@ SOURCES = [
     {
         "name": "Frankenstein",
         "title": "🇨🇳 Китай #1",
-        "url": "https://raw.githubusercontent.com/korol5028/korol-vpn/main/Pohyu.txt",
+        "url": "https://sub.safecdn.eu.cc/sub",
         "reject_russian_flag": False,
         # добор непроверенными выключен: в JSON идут только стабильные конфиги
         "fill_unverified": False,
@@ -71,7 +57,7 @@ SOURCES = [
     {
         "name": "goose",
         "title": "🇨🇳 Китай #2",
-        "url": "https://raw.githubusercontent.com/HalyavusVPNUS/bubaleti/refs/heads/main/vless.txt",
+        "url": "https://raw.githubusercontent.com/GooseDev72/netherite-parser/refs/heads/main/sub/default",
         "reject_russian_flag": False,
         # БЕЗ проверки стабильности: просто первые 5 конфигов из подписки
         # (по порядку, как они лежат в файле)
@@ -79,23 +65,18 @@ SOURCES = [
         # allowed_countries нет: берём все страны
     },
     {
-        "name": "Fixnet",
+        "name": "Sesedi",
         "title": "🇮🇷 Иран #1",
-        # подписки нет: конфиги лежат в FIXNET_CONFIGS (вверху файла)
-        "configs": FIXNET_CONFIGS,
+        "url": "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn",
         "reject_russian_flag": False,
-        # Эти конфиги xhttp: sing-box их проверить не может, поэтому они идут
-        # через добор непроверенными (при открытом TCP-порте).
-        # Если поставить False, JSON будет пустым.
         "fill_unverified": True,
         "limit": 10,                # конфигов в JSON
-        # берём ТОЛЬКО эти страны (коды ISO): Латвия и Швеция
-        "only_countries": {"LV", "SE"},
+        # allowed_countries нет: берём все страны
     },
     {
         "name": "Rick i Morty",
         "title": "🇮🇷 Иран #2",
-        "url": "https://gitverse.ru/api/repos/europe_vpn/vpn_sub/raw/branch/master/config.txt",
+        "url": "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum",
         "reject_russian_flag": False,
         "fill_unverified": True,
         "limit": 10,                # конфигов в JSON
@@ -104,7 +85,25 @@ SOURCES = [
     {
         "name": "Martusran",
         "title": "🇬🇧 Остров Эпштейна #1",
-        "url": "https://clck.ly/3WnEfT",
+        "url": "https://raw.githubusercontent.com/cheesyx-rudy/working-area/main/AeryxMIX",
+        "reject_russian_flag": False,
+        "fill_unverified": True,
+        "limit": 7,                 # конфигов в JSON
+        # allowed_countries нет: берём все страны
+    },
+    {
+        "name": "Martusran",
+        "title": "🇬🇧 Остров Эпштейна #2",
+        "url": "https://raw.githubusercontent.com/Korol5028/sub-aggregator/main/output/xray.json",
+        "reject_russian_flag": False,
+        "fill_unverified": True,
+        "limit": 7,                 # конфигов в JSON
+        # allowed_countries нет: берём все страны
+    },
+    {
+        "name": "Martusran",
+        "title": "🇧🇳 The Backrooms #1",
+        "url": "https://raw.githubusercontent.com/korol5028/5dgg36ggoq7/refs/heads/main/Korol-vpn.txt",
         "reject_russian_flag": False,
         "fill_unverified": True,
         "limit": 7,                 # конфигов в JSON
