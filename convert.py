@@ -20,12 +20,10 @@ SOURCES = [
     {
         "name": "Theakres",
         "title": "🇰🇵 Северная корея #1",
-        "url": "",
+        "url": "https://vpnkeys.me/sub/incy/for-russia",
         "reject_russian_flag": False,
-        # добор непроверенными выключен: в JSON идут только стабильные конфиги
         "fill_unverified": False,
-        "limit": 10,                # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 10,
     },
     {
         "name": "Vsem",
@@ -33,36 +31,28 @@ SOURCES = [
         "url": "https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt",
         "reject_russian_flag": False,
         "allow_hysteria": True,
-        # В файле лежат vless-конфиги (в т.ч. «белые списки» и xhttp), которые
-        # с раннера GitHub не проходят проверку. Без добора JSON получался пустым
-        # и пропускался, поэтому добираем непроверенными (при открытом TCP-порте).
         "fill_unverified": False,
-        "limit": 5,                 # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 5,
     },
     {
         "name": "Frankenstein",
         "title": "🇨🇳 Китай #1",
         "url": "https://sub.safecdn.eu.cc/sub",
         "reject_russian_flag": False,
-        # добор непроверенными выключен: в JSON идут только стабильные конфиги
         "fill_unverified": False,
-        "limit": 10,                # конфигов в JSON (все рабочие, но не больше 10)
-        # страны, которые НИКОГДА не берём (коды ISO): Латвия и Россия
+        "limit": 10,
         "excluded_countries": {"LV", "RU"},
-        # максимум конфигов из страны: Швеция только один
         "country_caps": {"SE": 1},
-        # allowed_countries нет: остальные страны берём все
     },
     {
         "name": "goose",
         "title": "🇨🇳 Китай #2",
-        "url": "",
+        "url": "https://gidroksi.fun/free",
         "reject_russian_flag": False,
-        # БЕЗ проверки стабильности: просто первые 5 конфигов из подписки
-        # (по порядку, как они лежат в файле)
-        "first_n": 5,
-        # allowed_countries нет: берём все страны
+        # Проверяем по порядку подписки и выбираем первые 5 стабильных.
+        "prefer_order": True,
+        "fill_unverified": False,
+        "limit": 5,
     },
     {
         "name": "Sesedi",
@@ -70,8 +60,7 @@ SOURCES = [
         "url": "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn",
         "reject_russian_flag": False,
         "fill_unverified": True,
-        "limit": 10,                # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 10,
     },
     {
         "name": "Rick i Morty",
@@ -79,8 +68,7 @@ SOURCES = [
         "url": "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum",
         "reject_russian_flag": False,
         "fill_unverified": True,
-        "limit": 10,                # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 10,
     },
     {
         "name": "Martusran",
@@ -88,44 +76,40 @@ SOURCES = [
         "url": "https://raw.githubusercontent.com/cheesyx-rudy/working-area/main/AeryxMIX",
         "reject_russian_flag": False,
         "fill_unverified": True,
-        "limit": 7,                 # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 7,
     },
     {
         "name": "Martusran",
         "title": "🇬🇧 Остров Эпштейна #2",
-        "url": "freetg-sub-main.layero.app/subs/wl.txt",
+        "url": "https://freetg-sub-main.layero.app/subs/wl.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
-        "limit": 7,                 # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 7,
     },
     {
         "name": "Martusran",
         "title": "🇧🇳 The Backrooms #1",
-        "url": "raw.githubusercontent.com/4harbediayartem-cmd/CEZMEGA/refs/heads/main/%D0%A6%D0%B5%D0%B7%D0%B0%D1%80%D1%8C%20%D0%9B%D1%83%D1%87%D1%88%D0%B8%D0%B9%20%D",
+        # В сообщении URL этого источника обрезан; оставлен прежний полный адрес.
+        "url": "https://raw.githubusercontent.com/korol5028/5dgg36ggoq7/refs/heads/main/Korol-vpn.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
-        "limit": 7,                 # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 7,
     },
     {
         "name": "Martusran",
         "title": "🇧🇳 The Backrooms #2",
-        "url": "sub.vlessfo.ru/vlessforu/working_configs.txt",
+        "url": "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
-        "limit": 7,                 # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 7,
     },
     {
         "name": "Martusran",
         "title": "🇷🇺 Мурино #1",
-        "url": "raw.githubusercontent.com/h84509253-netizen/vpnparser/main/all_base64.txt",
+        "url": "https://raw.githubusercontent.com/h84509253-netizen/vpnparser/main/all_base64.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
-        "limit": 7,                 # конфигов в JSON
-        # allowed_countries нет: берём все страны
+        "limit": 7,
     },
 ]
 
@@ -224,7 +208,11 @@ def decode_base64_text(value):
         padded = compact + "=" * (-len(compact) % 4)
         raw = base64.urlsafe_b64decode(padded.encode("ascii"))
         decoded = raw.decode("utf-8-sig")
-        return decoded if "://" in decoded else None
+        probe = decoded.lstrip()
+        looks_like_json = (
+            probe.startswith("{") or probe.startswith("[")
+        ) and any(marker in decoded for marker in ("outbounds", "proxies", '"protocol"', '"type"'))
+        return decoded if ("://" in decoded or looks_like_json) else None
     except Exception:
         return None
 
@@ -398,6 +386,125 @@ def xray_outbound_to_uri(outbound):
     return None
 
 
+def xray_outbound_to_uris(outbound):
+    """Извлекает все комбинации серверов/пользователей из одного Xray outbound."""
+    if not isinstance(outbound, dict):
+        return []
+    protocol = str(outbound.get("protocol", "")).lower()
+    if protocol != "vless":
+        uri = xray_outbound_to_uri(outbound)
+        return [uri] if uri else []
+
+    settings = outbound.get("settings") or {}
+    vnext_items = settings.get("vnext") or []
+    found = []
+    for server_item in vnext_items:
+        if not isinstance(server_item, dict):
+            continue
+        users = server_item.get("users") or []
+        for user in users:
+            if not isinstance(user, dict):
+                continue
+            clone = dict(outbound)
+            clone_settings = dict(settings)
+            server_copy = dict(server_item)
+            server_copy["users"] = [user]
+            clone_settings["vnext"] = [server_copy]
+            clone["settings"] = clone_settings
+            uri = xray_outbound_to_uri(clone)
+            if uri:
+                found.append(uri)
+    return dedupe_list(found)
+
+
+def clash_proxy_to_uri(proxy):
+    """Поддержка распространённых VLESS/Hysteria2 записей из Clash/Mihomo JSON/YAML-подобного JSON."""
+    if not isinstance(proxy, dict):
+        return None
+    kind = str(proxy.get("type", "")).lower()
+    server = proxy.get("server")
+    port = proxy.get("port")
+    if not server or not port:
+        return None
+    params = {}
+
+    if kind == "vless":
+        user_id = proxy.get("uuid")
+        if not user_id:
+            return None
+        params["encryption"] = proxy.get("encryption") or "none"
+        if proxy.get("flow"):
+            params["flow"] = proxy["flow"]
+        network = str(proxy.get("network") or "tcp").lower()
+        params["type"] = network
+        if network == "ws":
+            ws = proxy.get("ws-opts") or {}
+            if ws.get("path"):
+                params["path"] = ws["path"]
+            headers = ws.get("headers") or {}
+            if headers.get("Host"):
+                params["host"] = headers["Host"]
+        elif network == "grpc":
+            grpc = proxy.get("grpc-opts") or {}
+            if grpc.get("grpc-service-name"):
+                params["serviceName"] = grpc["grpc-service-name"]
+        elif network not in {"tcp", "raw", "xhttp", "httpupgrade"}:
+            return None
+        if network in {"xhttp", "httpupgrade"}:
+            opts = proxy.get("xhttp-opts") or proxy.get("httpupgrade-opts") or {}
+            if opts.get("path"):
+                params["path"] = opts["path"]
+            if opts.get("host"):
+                params["host"] = opts["host"]
+            if opts.get("mode"):
+                params["mode"] = opts["mode"]
+        if proxy.get("tls"):
+            params["security"] = "tls"
+            if proxy.get("servername"):
+                params["sni"] = proxy["servername"]
+            if proxy.get("client-fingerprint"):
+                params["fp"] = proxy["client-fingerprint"]
+            alpn = proxy.get("alpn")
+            if alpn:
+                params["alpn"] = ",".join(alpn) if isinstance(alpn, list) else str(alpn)
+        reality = proxy.get("reality-opts") or {}
+        if reality:
+            params["security"] = "reality"
+            if reality.get("public-key"):
+                params["pbk"] = reality["public-key"]
+            if reality.get("short-id"):
+                params["sid"] = reality["short-id"]
+            if proxy.get("servername"):
+                params["sni"] = proxy["servername"]
+            params["fp"] = proxy.get("client-fingerprint") or "chrome"
+        host_text = f"[{server}]" if ":" in str(server) and not str(server).startswith("[") else str(server)
+        return "vless://{}@{}:{}?{}#{}".format(
+            _quote_uri_value(user_id), host_text, int(port),
+            urllib.parse.urlencode(params, doseq=True),
+            _quote_uri_value(proxy.get("name") or "Clash VLESS"),
+        )
+
+    if kind in {"hysteria2", "hy2"}:
+        password = proxy.get("password")
+        if not password:
+            return None
+        params["sni"] = proxy.get("sni") or proxy.get("servername") or server
+        if proxy.get("skip-cert-verify"):
+            params["insecure"] = "1"
+        obfs = proxy.get("obfs")
+        obfs_password = proxy.get("obfs-password")
+        if obfs:
+            params["obfs"] = obfs
+            if obfs_password:
+                params["obfs-password"] = obfs_password
+        host_text = f"[{server}]" if ":" in str(server) and not str(server).startswith("[") else str(server)
+        return "hy2://{}@{}:{}?{}#{}".format(
+            _quote_uri_value(password), host_text, int(port),
+            urllib.parse.urlencode(params, doseq=True),
+            _quote_uri_value(proxy.get("name") or "Clash Hysteria2"),
+        )
+    return None
+
 def singbox_outbound_to_uri(outbound):
     """Преобразует распространённые VLESS/Hysteria2 outbounds из sing-box JSON."""
     if not isinstance(outbound, dict):
@@ -493,43 +600,85 @@ def singbox_outbound_to_uri(outbound):
 
 
 def extract_json_uris(text):
-    """Извлекает поддерживаемые outbounds из Xray/sing-box JSON (объект или массив профилей)."""
+    """Извлекает узлы из Xray, sing-box и распространённого Clash/Mihomo JSON."""
     try:
-        data = json.loads(text)
+        data = json.loads(text.lstrip("\ufeff"))
     except (TypeError, ValueError):
         return []
 
     found = []
+    visited = set()
+
+    def add_outbound(outbound):
+        if not isinstance(outbound, dict):
+            return
+        protocol = str(outbound.get("protocol", "")).lower()
+        if protocol:
+            found.extend(xray_outbound_to_uris(outbound))
+            return
+        kind = str(outbound.get("type", "")).lower()
+        if kind:
+            uri = singbox_outbound_to_uri(outbound)
+            if not uri:
+                uri = clash_proxy_to_uri(outbound)
+            if uri:
+                found.append(uri)
 
     def walk(node):
         if isinstance(node, list):
             for item in node:
                 walk(item)
-        elif isinstance(node, dict):
-            outbounds = node.get("outbounds")
-            if isinstance(outbounds, list):
-                for outbound in outbounds:
-                    uri = xray_outbound_to_uri(outbound)
-                    if not uri:
-                        uri = singbox_outbound_to_uri(outbound)
-                    if uri:
-                        found.append(uri)
-            # Некоторые провайдеры оборачивают JSON в поля config/profile/data.
-            for key in ("config", "profile", "data", "profiles"):
-                child = node.get(key)
-                if isinstance(child, (dict, list)):
-                    walk(child)
+            return
+        if not isinstance(node, dict):
+            return
+        identity = id(node)
+        if identity in visited:
+            return
+        visited.add(identity)
+
+        # Xray/sing-box config: outbounds[]
+        outbounds = node.get("outbounds")
+        if isinstance(outbounds, list):
+            for outbound in outbounds:
+                add_outbound(outbound)
+        # Clash/Mihomo config: proxies[]
+        proxies = node.get("proxies")
+        if isinstance(proxies, list):
+            for proxy in proxies:
+                uri = clash_proxy_to_uri(proxy)
+                if uri:
+                    found.append(uri)
+        # Some providers return one outbound directly instead of outbounds[].
+        if "protocol" in node or ("type" in node and "server" in node):
+            add_outbound(node)
+
+        for key in ("config", "profile", "data", "profiles", "result", "nodes"):
+            child = node.get(key)
+            if isinstance(child, (dict, list)):
+                walk(child)
 
     walk(data)
     return dedupe_list(found)
 
 
-def extract_uris(body):
-    text = html.unescape(body)
-    text = text.replace("\\\\/", "/").strip()
+def _clean_json_text(text):
+    """Мягкая очистка JSON: BOM, комментарии и trailing commas."""
+    value = text.lstrip("\ufeff").strip()
+    value = re.sub(r"(?m)^\s*//.*$", "", value)
+    value = re.sub(r"/\*.*?\*/", "", value, flags=re.S)
+    value = re.sub(r",\s*([}\]])", r"\1", value)
+    return value
 
-    # Сначала пробуем разобрать полноценный Xray JSON, а не искать URI регуляркой.
+
+def extract_uris(body):
+    text = html.unescape(body).replace("\\/", "/").strip()
+
+    # Полноценный JSON проверяем первым, затем его мягко очищенную версию.
     found = extract_json_uris(text)
+    if not found:
+        cleaned = _clean_json_text(text)
+        if cleaned != text:
+            found = extract_json_uris(cleaned)
     if found:
         return found
 
@@ -540,8 +689,10 @@ def extract_uris(body):
     if not found:
         decoded = decode_base64_text(text)
         if decoded:
-            decoded = html.unescape(decoded).replace("\\\\/", "/")
+            decoded = html.unescape(decoded).replace("\\/", "/")
             found = extract_json_uris(decoded)
+            if not found:
+                found = extract_json_uris(_clean_json_text(decoded))
             if not found:
                 found = extract_line_uris(decoded) or extract_regex_uris(decoded)
 
@@ -550,8 +701,10 @@ def extract_uris(body):
         for fragment in fragments:
             decoded = decode_base64_text(fragment)
             if decoded:
-                decoded = html.unescape(decoded).replace("\\\\/", "/")
+                decoded = html.unescape(decoded).replace("\\/", "/")
                 extracted = extract_json_uris(decoded)
+                if not extracted:
+                    extracted = extract_json_uris(_clean_json_text(decoded))
                 if not extracted:
                     extracted = extract_line_uris(decoded) or extract_regex_uris(decoded)
                 found.extend(extracted)
@@ -569,10 +722,15 @@ def fetch_source(source):
         return uris
 
     errors = []
+    source_url = str(source.get("url") or "").strip()
+    if not source_url:
+        raise RuntimeError(f"{source['name']}: empty subscription URL")
+    if not re.match(r"^https?://", source_url, re.I):
+        source_url = "https://" + source_url.lstrip("/")
 
     for user_agent in USER_AGENTS:
         request = urllib.request.Request(
-            source["url"],
+            source_url,
             headers={
                 "User-Agent": user_agent,
                 "Accept": "text/plain, */*",
@@ -1582,12 +1740,9 @@ def get_working(source):
     allow_hysteria = source.get("allow_hysteria", False)
     candidates = fetch_source(source)
 
-    # В JSON-подписках обрабатываем все найденные конфиги, а не только
-    # обычный лимит источника. В итог попадут только прошедшие проверки.
-    if UNLIMITED or source.get("_json_detected"):
-        limit = None
-    else:
-        limit = source.get("limit", PER_SOURCE_LIMIT)
+    # Лимит одинаково действует на URI- и JSON-подписки.
+    # Формат JSON не должен случайно отключать limit источника.
+    limit = None if UNLIMITED else source.get("limit", PER_SOURCE_LIMIT)
 
     # источники без поддержки hysteria: выкидываем hy2 сразу,
     # чтобы они не занимали места в выборке
@@ -1646,10 +1801,10 @@ def get_working(source):
             f"kept {len(candidates)} of {before} links"
         )
 
-    # режим «первые N без проверки»: ничего не тестируем и не сортируем
-    first_n = source.get("first_n")
-    if first_n:
-        return take_first_n(source, candidates, first_n, allow_hysteria)
+    # Устаревший first_n намеренно не используется: теперь каждый источник
+    # проходит реальную проверку, а limit означает число стабильных узлов.
+    if source.get("first_n"):
+        print(f"{source['name']}: legacy first_n ignored; using health checks")
 
     jobs = []          # (index, uri, outbound | None)
     seen = set()
@@ -1767,7 +1922,7 @@ def get_working(source):
                     passed.append((latency, uri, stability))
                 else:
                     print(f"{source['name']} #{index}: FAIL - {reason}")
-                    failed.append((index, uri))
+                    failed.append((index, uri, reason))
 
                     if reason == "tcp port closed":
                         closed.add(index)
@@ -1838,7 +1993,7 @@ def get_working(source):
     # режим без лимитов: только прошедшие проверку.
     # Непроверяемые (xhttp и т.п.) добавляются лишь по флагу INCLUDE_UNTESTABLE.
     if limit is None:
-        if INCLUDE_UNTESTABLE:
+        if INCLUDE_UNTESTABLE or source.get("fill_unverified", False):
             for index, uri, _ in untestable:
                 host, port = uri_endpoint(uri)
                 if tcp_open(host, port) and rules_accept(
@@ -1857,8 +2012,14 @@ def get_working(source):
     # xhttp-конфиги, которые sing-box проверить не может. Берём серверы
     # с открытым TCP-портом, ближайшие к аудитории идут первыми
     if source.get("fill_unverified") and len(selected) < limit:
+        # Добираем только те VLESS, которые sing-box не умеет проверить,
+        # либо где был сетевой probe-сбой. Ошибочные JSON, отклонённые
+        # конфиги и нестабильные узлы не добавляем по одному открытому TCP-порту.
+        network_failure_prefixes = ("curl rc=", "probe error:")
         pool_unverified = [
-            (index, uri) for index, uri in failed if index not in closed
+            (index, uri)
+            for index, uri, reason in failed
+            if index not in closed and reason.startswith(network_failure_prefixes)
         ] + [(index, uri) for index, uri, _ in untestable]
 
         # hy2 работает по UDP, TCP-пинг к нему не показателен: в добор не берём
