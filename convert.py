@@ -20,7 +20,7 @@ SOURCES = [
     {
         "name": "Theakres",
         "title": "🇰🇵 Северная корея #1",
-        "url": "https://vpnkeys.me/sub/incy/for-russia",
+        "url": "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/ru_youtube.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
         "limit": 10,
@@ -28,7 +28,7 @@ SOURCES = [
     {
         "name": "Vsem",
         "title": "🇰🇵 Северная корея #2",
-        "url": "https://whitelist-free-zloy201107.apruxdomain.online/CHS.txt",
+        "url": "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/ai.txt",
         "reject_russian_flag": False,
         "allow_hysteria": True,
         "fill_unverified": False,
@@ -37,7 +37,7 @@ SOURCES = [
     {
         "name": "Frankenstein",
         "title": "🇨🇳 Китай #1",
-        "url": "https://sub.safecdn.eu.cc/sub",
+        "url": "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/only_vless.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
         "limit": 10,
@@ -47,7 +47,7 @@ SOURCES = [
     {
         "name": "goose",
         "title": "🇨🇳 Китай #2",
-        "url": "https://gidroksi.fun/free",
+        "url": "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt",
         "reject_russian_flag": False,
         # Проверяем по порядку подписки и выбираем первые 5 стабильных.
         "prefer_order": True,
@@ -57,7 +57,7 @@ SOURCES = [
     {
         "name": "Sesedi",
         "title": "🇮🇷 Иран #1",
-        "url": "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/allhiddifyvpn",
+        "url": "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/whitelist.txt",
         "reject_russian_flag": False,
         "fill_unverified": True,
         "limit": 10,
@@ -65,7 +65,7 @@ SOURCES = [
     {
         "name": "Rick i Morty",
         "title": "🇮🇷 Иран #2",
-        "url": "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum",
+        "url": "https://clck.ru/3VbV3Z#Vsem",
         "reject_russian_flag": False,
         "fill_unverified": True,
         "limit": 10,
@@ -73,7 +73,7 @@ SOURCES = [
     {
         "name": "Martusran",
         "title": "🇬🇧 Остров Эпштейна #1",
-        "url": "https://raw.githubusercontent.com/cheesyx-rudy/working-area/main/AeryxMIX",
+        "url": "https://free.vpn-from-kirill.workers.dev/",
         "reject_russian_flag": False,
         "fill_unverified": True,
         "limit": 7,
@@ -81,7 +81,7 @@ SOURCES = [
     {
         "name": "Martusran",
         "title": "🇬🇧 Остров Эпштейна #2",
-        "url": "https://freetg-sub-main.layero.app/subs/wl.txt",
+        "url": "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
         "reject_russian_flag": False,
         "fill_unverified": False,
         "limit": 7,
@@ -90,7 +90,7 @@ SOURCES = [
         "name": "Martusran",
         "title": "🇧🇳 The Backrooms #1",
         # В сообщении URL этого источника обрезан; оставлен прежний полный адрес.
-        "url": "https://raw.githubusercontent.com/korol5028/5dgg36ggoq7/refs/heads/main/Korol-vpn.txt",
+        "url": "https://havenvpn.vercel.app/api/sub?type=auto&uid=7550216948&k=init&sig=a7ae6dfcf8f42b45",
         "reject_russian_flag": False,
         "fill_unverified": False,
         "limit": 7,
@@ -98,7 +98,7 @@ SOURCES = [
     {
         "name": "Martusran",
         "title": "🇧🇳 The Backrooms #2",
-        "url": "https://sub.vlessfo.ru/vlessforu/working_configs.txt",
+        "url": "https://havenvpn.vercel.app/api/sub?type=manual&uid=7550216948&k=init&sig=a7ae6dfcf8f42b45",
         "reject_russian_flag": False,
         "fill_unverified": False,
         "limit": 7,
@@ -106,7 +106,15 @@ SOURCES = [
     {
         "name": "Martusran",
         "title": "🇷🇺 Мурино #1",
-        "url": "https://raw.githubusercontent.com/h84509253-netizen/vpnparser/main/all_base64.txt",
+        "url": "https://happy-decoder.cc/p/https://tgmansion.site/sub/7069714f9f219383",
+        "reject_russian_flag": False,
+        "fill_unverified": False,
+        "limit": 7,
+    },
+    {
+        "name": "tashna",
+        "title": "🇷🇺 Мурино #2",
+        "url": "https://happy-decoder.cc/p/https://tgmansion.site/sub/7069714f9f219383/wl",
         "reject_russian_flag": False,
         "fill_unverified": False,
         "limit": 7,
